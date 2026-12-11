@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="SmartLink Pro — shorten links, create QR codes, and manage your links in one place." />
+  <title>SmartLink Pro | Link Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="SmartLink Pro home">
+        <span class="brand-mark">↗</span><span>SmartLink <b>Pro</b></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-view="links"><span>🔗</span> My Links</button>
+        <button class="nav-item" data-view="qr"><span>▦</span> QR Generator</button>
+        <button class="nav-item" data-view="bio"><span>👤</span> Bio Page</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card">
+          <div class="upgrade-icon">✦</div>
+          <strong>Make your links smarter</strong>
+          <p>Organize, share, and track every link.</p>
+          <span class="plan-chip">DEMO WORKSPACE</span>
+        </div>
+        <button class="nav-item" id="themeToggle"><span>◐</span> Toggle theme</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div><p class="eyebrow">LINK MANAGEMENT PLATFORM</p><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="user-label">Your workspace</span><div class="avatar">SL</div></div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="welcome-row">
+          <div><h2>Your links, simplified.</h2><p>Track and manage your links from one clean dashboard.</p></div>
+          <button class="primary-btn" id="createLinkShortcut">＋ Create new link</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total links</span><span class="stat-icon purple">↗</span></div><strong id="totalLinks">0</strong><small>Links saved in this browser</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Total clicks</span><span class="stat-icon blue">⌁</span></div><strong id="totalClicks">0</strong><small>Demo clicks tracked locally</small></article>
+          <article class="stat-card"><div class="stat-top"><span>QR codes</span><span class="stat-icon green">▦</span></div><strong id="totalQr">0</strong><small>QR codes generated this session</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Active links</span><span class="stat-icon orange">●</span></div><strong id="activeLinks">0</strong><small>Saved links available</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel create-panel">
+            <div class="panel-heading"><div><h3>Shorten a link</h3><p>Paste a long URL to get a shareable short link.</p></div><span class="heading-icon">↗</span></div>
+            <form id="shortenForm">
+              <label for="longUrl">Destination URL</label>
+              <div class="input-wrap"><span>🌐</span><input id="longUrl" type="url" placeholder="https://example.com/your-long-link" required /></div>
+              <label for="customAlias">Custom alias <span class="optional">OPTIONAL</span></label>
+              <div class="input-wrap"><span>✎</span><input id="customAlias" type="text" placeholder="my-awesome-link" maxlength="32" pattern="[A-Za-z0-9_-]+" /></div>
+              <button class="primary-btn full-width" type="submit" id="shortenBtn">Create short link <span>→</span></button>
+              <p class="form-note">Uses is.gd public API for live shortening when available. Links are also saved locally.</p>
+            </form>
+            <div class="result-box hidden" id="shortResult">
+              <div><small>YOUR SHORT LINK</small><a id="resultUrl" href="#" target="_blank" rel="noopener"></a></div>
+              <button class="icon-btn" id="copyResult" title="Copy link">▣</button>
+            </div>
+          </section>
+          <section class="panel quick-panel">
+            <div class="panel-heading"><div><h3>Quick tools</h3><p>Get more from every link.</p></div></div>
+            <button class="quick-tool" data-go="qr"><span class="quick-icon lavender">▦</span><div><strong>QR Code Generator</strong><small>Turn any URL into a downloadable QR code</small></div><span class="chevron">›</span></button>
+            <button class="quick-tool" data-go="bio"><span class="quick-icon mint">👤</span><div><strong>Bio link page</strong><small>Preview a simple page with your links</small></div><span class="chevron">›</span></button>
+            <button class="quick-tool" data-go="links"><span class="quick-icon peach">🔗</span><div><strong>Manage links</strong><small>Search, copy, open, and remove links</small></div><span class="chevron">›</span></button>
+          </section>
+        </div>
+        <section class="panel recent-panel">
+          <div class="panel-heading"><div><h3>Recent links</h3><p>Your latest creations.</p></div><button class="text-btn" data-go="links">View all →</button></div>
+          <div id="recentLinks" class="links-table-wrap"></div>
+        </section>
+      </section>
+
+      <section class="view" id="linksView">
+        <div class="section-intro"><div><h2>My Links</h2><p>Search and manage your saved links.</p></div></div>
+        <section class="panel"><div class="toolbar"><div class="input-wrap search-wrap"><span>⌕</span><input id="linkSearch" type="search" placeholder="Search by URL or alias…" /></div><button class="primary-btn" id="newLinkFromList">＋ New link</button></div><div id="allLinks" class="links-table-wrap"></div></section>
+      </section>
+
+      <section class="view" id="qrView">
+        <div class="section-intro"><div><h2>QR Code Generator</h2><p>Create a QR code for a URL and save it as a PNG.</p></div></div>
+        <div class="qr-layout">
+          <section class="panel qr-form-panel">
+            <form id="qrForm"><label for="qrUrl">Enter URL or text</label><div class="input-wrap"><span>🌐</span><input id="qrUrl" type="text" placeholder="https://yourwebsite.com" required /></div>
+            <label for="qrLabel">QR code label</label><div class="input-wrap"><span>✎</span><input id="qrLabel" type="text" placeholder="My website" maxlength="60" /></div>
+            <label for="qrSize">Size</label><select id="qrSize"><option value="180">Small — 180px</option><option value="256" selected>Medium — 256px</option><option value="360">Large — 360px</option></select>
+            <button class="primary-btn full-width" type="submit">Generate QR code →</button></form>
+          </section>
+          <section class="panel qr-preview-panel"><div class="qr-preview" id="qrPreview"><div class="qr-placeholder">▦<small>Your QR code appears here</small></div></div><h3 id="qrPreviewTitle">QR preview</h3><p id="qrPreviewDesc">Enter a URL to generate your code.</p><button class="primary-btn" id="downloadQr" disabled>↓ Download PNG</button></section>
+        </div>
+      </section>
+
+      <section class="view" id="bioView">
+        <div class="section-intro"><div><h2>Bio Page Builder</h2><p>Make a simple landing page for all your important links.</p></div></div>
+        <div class="bio-layout">
+          <section class="panel bio-editor"><form id="bioForm"><label for="bioName">Display name</label><input id="bioName" type="text" value="Your Name" maxlength="40" /><label for="bioDescription">Description</label><textarea id="bioDescription" rows="3" maxlength="120">Creator • Developer • Explorer</textarea><label for="bioLinks">Links (one per line: title | URL)</label><textarea id="bioLinks" rows="7" placeholder="Portfolio | https://example.com&#10;LinkedIn | https://linkedin.com"></textarea><button class="primary-btn full-width" type="submit">Update preview →</button></form></section>
+          <section class="panel bio-preview-panel"><div class="bio-preview" id="bioPreview"><div class="bio-avatar">SL</div><h2>Your Name</h2><p>Creator • Developer • Explorer</p><div class="bio-link-list"><a href="#">My Portfolio ↗</a><a href="#">LinkedIn ↗</a></div><small>Made with SmartLink Pro</small></div></section>
+        </div>
+      </section>
+
+      <footer class="footer"><span>© 2026 SmartLink Pro</span><span>Built for creators and makers ✦</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
